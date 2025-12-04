@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML/CSS Քննության Թեմայի Ռուլետ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto 40px;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            margin-top: 60px;
+            border: 8px solid #667eea;
+            position: relative;
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            background: conic-gradient(from 0deg,
+                    #ff6b6b 0deg 30deg,
+                    #4ecdc4 30deg 60deg,
+                    #ffe66d 60deg 90deg,
+                    #95e1d3 90deg 120deg,
+                    #ff8c94 120deg 150deg,
+                    #a8e6cf 150deg 180deg,
+                    #ffd3b6 180deg 210deg,
+                    #dcedc1 210deg 240deg,
+                    #ffaaa5 240deg 270deg,
+                    #a29bfe 270deg 300deg,
+                    #ffeaa7 300deg 330deg,
+                    #74b9ff 330deg 360deg);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .wheel-slice {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            font-weight: bold;
+            color: #333;
+            font-size: 0.9em;
+            padding-top: 10px;
+            transition: .5s;
+            z-index: 5;
+        }
+
+        .slice-1 {
+            transform: rotate(15deg);
+        }
+
+        .slice-2 {
+            transform: rotate(45deg);
+        }
+
+        .slice-3 {
+            transform: rotate(75deg);
+        }
+
+        .slice-4 {
+            transform: rotate(105deg);
+        }
+
+        .slice-5 {
+            transform: rotate(135deg);
+        }
+
+        .slice-6 {
+            transform: rotate(165deg);
+        }
+
+        .slice-7 {
+            transform: rotate(195deg);
+        }
+
+        .slice-8 {
+            transform: rotate(225deg);
+        }
+
+        .slice-9 {
+            transform: rotate(255deg);
+        }
+
+        .slice-10 {
+            transform: rotate(285deg);
+        }
+
+        .slice-11 {
+            transform: rotate(315deg);
+        }
+
+        .slice-12 {
+            transform: rotate(345deg);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 40px solid #ff4757;
+            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+            z-index: 10;
+        }
+
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            border: 5px solid #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #667eea;
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .spin-button {
+            display: block;
+            margin: 0 auto 30px;
+            padding: 15px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .spin-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .spin-button:active {
+            transform: translateY(-1px);
+        }
+
+        .spin-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-title {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-description {
+            color: white;
+            font-size: 1.1em;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .requirements {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+
+        .requirements li {
+            margin: 8px 0;
+        }
+
+        @media (max-width: 600px) {
+            .wheel-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>HTML,CSS ՔՆՆԱԿԱՆ ԹԵՍՏԵՐ</h1>
+
+        <div class="wheel-container">
+            <div class="wheel-pointer"></div>
+            <div class="wheel" id="wheel">
+                <div class="wheel-slice slice-1">Թեմա 1</div>
+                <div class="wheel-slice slice-2">Թեմա 2</div>
+                <div class="wheel-slice slice-3">Թեմա 3</div>
+                <div class="wheel-slice slice-4">Թեմա 4</div>
+                <div class="wheel-slice slice-5">Թեմա 5</div>
+                <div class="wheel-slice slice-6">Թեմա 6</div>
+                <div class="wheel-slice slice-7">Թեմա 7</div>
+                <div class="wheel-slice slice-8">Թեմա 8</div>
+                <div class="wheel-slice slice-9">Թեմա 9</div>
+                <div class="wheel-slice slice-10">Թեմա 10</div>
+                <div class="wheel-slice slice-11">Թեմա 11</div>
+                <div class="wheel-slice slice-12">Թեմա 12</div>
+                <div class="wheel-center"></div>
+            </div>
+        </div>
+
+        <button class="spin-button" id="spinBtn">🎯 Պտտել Ռուլետը</button>
+
+        <div class="result-container" id="result">
+            <h2 class="result-title" id="resultTitle"></h2>
+            <div class="result-description" id="resultDescription"></div>
+        </div>
+    </div>
+
+    <script>
+        const topics = [
+            {
+                title: "Անձնական Պորտֆոլիո Կայք",
+                description: "Ստեղծեք անձնական պորտֆոլիո կայք միայն HTML և CSS օգտագործելով:",
+                requirements: [
+                    "Header մաս navigation menu-ով",
+                    "Section տեքստով և նկարով",
+                    "About Me բաժին անձնական տեղեկատվությամբ",
+                    "Portfolio gallery Grid-ով",
+                    "Contact form (առանց ֆունկցիոնալության)",
+                    "Footer սոցիալական ցանցերի հղումներով",
+                ]
+            },
+            {
+                title: "Ռեստորանի Կայք",
+                description: "Դիզայն կազմեք ռեստորանի ներկայացուցչական կայքի համար:",
+                requirements: [
+                    "Landing page գրավիչ hero section-ով",
+                    "Menu բաժին Card layout-ով ապրանքների համար",
+                    "Gallery section նկարների ցանցով",
+                    "Sticky navigation menu",
+                    "Hover effects և transitions"
+                ]
+            },
+            {
+                title: "Նորությունների Portal",
+                description: "Ստեղծեք նորությունների պորտալի դիզայն:",
+                requirements: [
+                    "Header մաս լոգոյով և navigation-ով",
+                    "Article cards hover effects-ներով",
+                    "Footer բաժիններով բաժանված",
+                    "Responsive layout mobile-ի համար",
+                ]
+            },
+            {
+                title: "Landing Page Startup-ի համար",
+                description: "Ստեղծեք գրավիչ landing page նոր արտադրանքի համար:",
+                requirements: [
+                    "Features section 3-4 առանձնահատկություններով (icons + text)",
+                    "Pricing table 3 պլանով (սյուների layout)",
+                    "Testimonials section հաճախորդների կարծիքներով",
+                    "Gradient backgrounds և shadows",
+                    "Mobile responsive դիզայն"
+                ]
+            },
+            {
+                title: "E-Commerce Product Page",
+                description: "Դիզայն մշակեք օնլայն խանութի ապրանքի էջի համար:",
+                requirements: [
+                    "Product information բաժին (անուն, գին, նկարագրություն)",
+                    "Size/Color selector buttons-ներով",
+                    "Quantity selector",
+                    "Add to Cart և Buy Now buttons",
+                    "Product tabs (Description, Reviews, Shipping)",
+                    "Responsive layout երկու սյունից մեկ սյուն (mobile)"
+                ]
+            },
+            {
+                title: "Blog Template",
+                description: "Բլոգի ձևանմուշ ստեղծեք article-ների համար:",
+                requirements: [
+                    "Header navigation և search bar",
+                    "Blog posts grid (3 սյուն desktop, 1 mobile)",
+                    "Article card design (image, title, date, author)",
+                    "Pagination buttons (առաջ/հետ)",
+                    "Hover effects cards-ների վրա"
+                ]
+            },
+            {
+                title: "Dashboard Interface",
+                description: "Admin panel-ի UI դիզայն մշակեք:",
+                requirements: [
+                    "Sidebar navigation menu",
+                    "Stats cards (4 կամ ավելի) icon-ներով",
+                    "Search bar և filter buttons",
+                    "Color scheme consistency"
+                ]
+            },
+            {
+                title: "Social Media Profile",
+                description: "Սոցիալական ցանցի profile էջի դիզայն:",
+                requirements: [
+                    "Cover photo և profile picture",
+                    "User info section (name, bio, stats)",
+                    "Navigation tabs (Posts, About, Photos, Friends)",
+                    "Post feed layout card-երով",
+                    "Responsive layout",
+                ]
+            },
+            {
+                title: "Event Website",
+                description: "Միջոցառման (conference/concert) կայք:",
+                requirements: [
+                    "Hero section event banner-ով",
+                    "Event details (date, time, location) icons-ներով",
+                    "Speakers/Performers section grid layout",
+                    "Ticket pricing table",
+                    "Sponsors logo grid",
+                ]
+            },
+            {
+                title: "Portfolio Gallery",
+                description: "Նկարչի/լուսանկարչի portfolio gallery:",
+                requirements: [
+                    "Full-width header image",
+                    "Category filter buttons (hover states)",
+                    "About artist section",
+                    "Image hover effects (zoom, overlay)",
+                    "Minimal և elegant դիզայն",
+                    "Responsive gallery (4-3-2-1 columns)"
+                ]
+            },
+            {
+                title: "Travel Website",
+                description: "Ճանապարհորդական գործակալության կայք:",
+                requirements: [
+                    "Hero section search form-ով (destination, dates)",
+                    "Popular destinations grid cards-ներով",
+                    "Tour packages pricing և details-ներով",
+                    "Newsletter subscription banner",
+                    "Footer links-ներով (destinations, about, contact)",
+                    "Mobile responsive դիզայն"
+                ]
+            },
+            {
+                title: "Educational Platform",
+                description: "Օնլայն ուսուցման պլատֆորմի interface:",
+                requirements: [
+                    "Course catalog grid layout",
+                    "Course card design (image, title, instructor, price, rating)",
+                    "Filter sidebar (category, price, level)",
+                    "Instructor profile section",
+                    "Student reviews section",
+                ]
+            }
+        ];
+
+        const wheel = document.getElementById('wheel');
+        const spinBtn = document.getElementById('spinBtn');
+        const result = document.getElementById('result');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDescription = document.getElementById('resultDescription');
+        let wheelSlices = document.querySelectorAll('.wheel-slice'); 3
+        let wheelPointer = document.querySelector('.wheel-pointer');
+        let isSpinning = false;
+        let currentRotation = 0;
+
+        // --- ԹԵՄԱՆԵՐԸ (նույն Array) ---
+        const topicsAmount = topics.length;
+        const degreesPerTopic = 360 / topicsAmount;
+
+        spinBtn.addEventListener("click", () => {
+            wheelSlices.forEach(slice => slice.style.scale = '1'); // Վերականգնում ենք բոլոր սլայսերի չափը
+            wheelPointer.style.display = 'block'; // Թաքցնում ենք սլաքը
+            if (isSpinning) return;
+
+            isSpinning = true;
+            spinBtn.disabled = true;
+            result.classList.remove("show");
+
+            // ----------- 🎯 Պտույտի հաշվարկ -----------
+            const spins = 5;                   // 5 լիակատար պտույտ
+            const randomStop = Math.floor(Math.random() * topicsAmount);
+            const targetDegree = spins * 360 + (randomStop * degreesPerTopic) + degreesPerTopic / 2;
+
+            currentRotation += targetDegree;
+            wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+            // ----------- 🎯 Ո՞Ր ԹԵՄԱՅԻ ՎՐԱ ԵՆՔ ԿԱՐԳԱՎՈՒՄ -----------
+            setTimeout(() => {
+                // Ստանում ենք wheel-ի վերջին անկյունը
+                let normalized = (currentRotation % 360 + 360) % 360;
+
+                // slice index reverse-ով (քանի որ wheel-ը պտտվում է ժամացույցի կողմ)
+                let themeIndex = Math.floor(normalized / degreesPerTopic);
+
+                // Թեմաների համապատասխանեցում (invert, reversed order)
+                themeIndex = (topicsAmount - themeIndex - 1 + topicsAmount) % topicsAmount;
+                // Վերցնում ենք ճիշտ տվյալները massivi index-ից
+                const selectedTopic = topics[themeIndex];
+
+                // ------- Արդյունքի ցուցադրում -------
+                resultTitle.textContent = `Թեմա ${themeIndex + 1}: ` + selectedTopic.title;
+
+                let list = '<ul class="requirements">';
+                selectedTopic.requirements.forEach(r => {
+                    list += `<li>${r}</li>`;
+                });
+                list += "</ul>";
+
+                resultDescription.innerHTML =
+                    `<p><strong>${selectedTopic.description}</strong></p>${list}`;
+
+                result.classList.add("show");
+                wheelSlices[themeIndex].style.scale = '1.25'; // Հատուկ ընդգծում
+                wheelPointer.style.display = 'none'; // Թաքցնում ենք սլաքը
+                isSpinning = false;
+                spinBtn.disabled = false;
+
+            }, 4000);
+        });
+
+    </script>
+</body>
+
+</html>
